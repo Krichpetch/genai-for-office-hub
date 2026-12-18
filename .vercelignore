@@ -3,3 +3,7 @@ tools/
 README.md
 .env
 .env.*
+screens/
+docs/
+.claude/
+dist/
