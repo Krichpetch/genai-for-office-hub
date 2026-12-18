@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAI for Office | ศูนย์รวมหลักสูตร AI สำหรับงานสำนักงาน</title>
+<meta name="description" content="ศูนย์รวมลิงก์เข้าเรียน ตารางเรียน วิดีโอ สไลด์ และขั้นตอนเข้าห้องเรียนออนไลน์ ส่งงาน และเช็กชื่อ ของหลักสูตรใช้ AI สร้างสรรค์ในงานสำนักงาน">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a2a2a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="GenAI for Office">
+<meta property="og:title" content="GenAI for Office | ศูนย์รวมหลักสูตร AI สำหรับงานสำนักงาน">
+<meta property="og:description" content="ลิงก์เข้าเรียน ตารางเรียน วิดีโอ สไลด์ และวิธีส่งงาน ครบในหน้าเดียว">
+<!-- โดเมนใน og:url และ og:image: build.mjs ใส่ที่อยู่จริงของ Vercel ให้เอง -->
+<meta property="og:url" content="https://skillhub-ai.vercel.app/">
+<meta property="og:image" content="https://skillhub-ai.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GenAI for Office ศูนย์รวมหลักสูตร AI สำหรับงานสำนักงาน">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9d1f'/%3E%3Cstop offset='.55' stop-color='%23ff6700'/%3E%3Cstop offset='1' stop-color='%23ff3c00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 14h20l10 10v26a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z' fill='%23fff'/%3E%3Cpath d='M31 24c1.2 7 3 8.8 10 10-7 1.2-8.8 3-10 10-1.2-7-3-8.8-10-10 7-1.2 8.8-3 10-10z' fill='%23ff3c00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--f:"Noto Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif;color-scheme:light dark;--o1:#ff3c00;--o2:#ff6700;--o3:#f7941d;--o4:#ff9d1f;--bg:light-dark(#F7F7F7,#1b1b1b);--card:light-dark(#fff,#262626);--ink:light-dark(#333333,#f1f1f1);--mute:light-dark(#666,#b5b5b5);--line:light-dark(#D9D9D9,#3a3a3a);--dark:#2a2a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 var(--f);overflow-x:clip;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--f);line-height:1.45;margin:0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 16px var(--f);text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--o4);outline-offset:3px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(max-width:1000px){html{scroll-padding-top:68px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+.soon{display:inline-block;font-size:13.5px;font-weight:600;line-height:1.7;background:var(--bg);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:0 12px}
+.b3{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--mute)}.b3:hover{box-shadow:inset 0 0 0 2px var(--o2)}
+.mini{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--mute);color:var(--ink);font:600 15px var(--f);text-decoration:none;background:transparent;cursor:pointer}
+.mini:hover{border-color:var(--o2)}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:22px;color:var(--mute)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.alt .q,.alt .r,.alt .sess,.alt .empty{background:var(--bg)}
+.vact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.cfgwarn,.linebar{background:#ffe3b0;color:#1d1d1d;font-size:15px;line-height:1.5}
+.cfgwarn .wrap,.linebar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:8px}
+.linebar .btn{min-height:44px;background:#1d1d1d;color:#fff}
+.linebar .x{min-height:44px;min-width:44px;border:0;border-radius:999px;background:transparent;color:#1d1d1d;font:600 15px var(--f);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;border-bottom:1px solid #3a3a3a}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px var(--f);white-space:nowrap;min-height:44px}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:thin}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;text-decoration:none;font-size:15px;color:#ddd;white-space:nowrap}
+.nav a:hover{background:#3a3a3a;color:#fff}
+.nav a:focus-visible{outline-offset:-3px}
+@media(max-width:1000px){
+  .top{top:-56px}
+  .top .wrap{flex-wrap:wrap;gap:0 16px}
+  .brand{min-height:56px}
+  .nav{order:3;flex:1 0 100%;margin-left:0;padding-bottom:6px}
+}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d1f"/><stop offset=".55" stop-color="#ff6700"/><stop offset="1" stop-color="#ff3c00"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M18 14h20l10 10v26a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff" opacity=".95"/><path d="M31 24c1.2 7 3 8.8 10 10-7 1.2-8.8 3-10 10-1.2-7-3-8.8-10-10 7-1.2 8.8-3 10-10z" fill="#ff3c00"/></svg>
+    GenAI for Office
+  </a>
+  <nav class="nav" aria-label="เมนู">
+    <a href="#links">ลิงก์ด่วน</a><a href="#videos">วิดีโอ</a><a href="#schedule">ตาราง</a><a href="#prep">เตรียมตัว</a><a href="#guide">ขั้นตอน</a><a href="#slides">สไลด์</a><a href="#bg">พื้นหลัง</a><a href="#res">เอกสาร</a><a href="#faq">คำถามที่พบบ่อย</a>
+  </nav>
+</div></header>
+
+<main>
+<style>
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,84px)}
+.kick{display:inline-block;background:var(--o2);color:#1d1d1d;font:700 15px var(--f);padding:4px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:800;line-height:1.42}
+.hero .en{color:#bdbdbd;font-size:16px;margin:18px 0 28px;max-width:60ch;line-height:1.55}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.b1{background:var(--o2);color:#1a1a1a}.b1:hover{background:var(--o4)}
+.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #5a5a5a}.b2:hover{box-shadow:inset 0 0 0 2px var(--o3)}
+.art{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:420px;margin:0 auto;order:-1}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="kick">หลักสูตร</span>
+    <h1>พัฒนาสมรรถนะบุคลากรสำนักงานด้วยปัญญาประดิษฐ์เชิงสร้างสรรค์ เพื่อเพิ่มประสิทธิภาพการทำงานในยุคดิจิทัล</h1>
+    <p class="en">Empowering Office Professionals with Generative AI to Enhance Productivity and Efficiency in the Digital Age</p>
+    <div class="cta">
+      <a class="btn b1" href="#guide-meet">เข้าห้องเรียนออนไลน์</a>
+      <a class="btn b2" href="#guide-drive">วิธีส่งงาน</a>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 480 420" role="img" aria-label="ภาพประกอบ: เอกสารสำนักงานและแชต AI พร้อมประกายดาว">
+    <defs>
+      <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d1f"/><stop offset=".5" stop-color="#ff6700"/><stop offset="1" stop-color="#ff3c00"/></linearGradient>
+      <path id="sp" d="M0-50C6-12 12-6 50 0 12 6 6 12 0 50-6 12-12 6-50 0-12-6-6-12 0-50Z"/>
+    </defs>
+    <circle cx="270" cy="210" r="190" fill="url(#hg)"/>
+    <circle cx="270" cy="210" r="140" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 10"/>
+    <g transform="translate(90 92) rotate(-6)">
+      <rect width="220" height="270" rx="18" fill="#fff"/>
+      <rect x="22" y="24" width="120" height="14" rx="7" fill="#333"/>
+      <rect x="22" y="56" width="176" height="9" rx="4.5" fill="#D9D9D9"/>
+      <rect x="22" y="76" width="160" height="9" rx="4.5" fill="#D9D9D9"/>
+      <rect x="22" y="96" width="170" height="9" rx="4.5" fill="#D9D9D9"/>
+      <rect x="22" y="130" width="80" height="70" rx="10" fill="#F7F7F7"/>
+      <rect x="34" y="170" width="12" height="20" rx="3" fill="#f7941d"/><rect x="52" y="155" width="12" height="35" rx="3" fill="#ff6700"/><rect x="70" y="142" width="12" height="48" rx="3" fill="#ff3c00"/>
+      <rect x="116" y="134" width="82" height="9" rx="4.5" fill="#D9D9D9"/><rect x="116" y="152" width="70" height="9" rx="4.5" fill="#D9D9D9"/><rect x="116" y="170" width="78" height="9" rx="4.5" fill="#D9D9D9"/>
+      <rect x="22" y="222" width="176" height="9" rx="4.5" fill="#D9D9D9"/><rect x="22" y="242" width="120" height="9" rx="4.5" fill="#D9D9D9"/>
+    </g>
+    <g transform="translate(262 236)">
+      <path d="M0 18A18 18 0 0 1 18 0h150a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18H52l-26 22v-22H18A18 18 0 0 1 0 82Z" fill="#333"/>
+      <use href="#sp" transform="translate(38 50) scale(.42)" fill="#ff9d1f"/>
+      <rect x="70" y="30" width="92" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="70" y="48" width="76" height="9" rx="4.5" fill="#fff" opacity=".55"/><rect x="70" y="66" width="86" height="9" rx="4.5" fill="#fff" opacity=".55"/>
+    </g>
+    <use href="#sp" transform="translate(392 78) scale(.9)" fill="#fff"/>
+    <use href="#sp" transform="translate(64 330) scale(.45)" fill="#ff9d1f"/>
+    <use href="#sp" transform="translate(440 300) scale(.3)" fill="#fff" opacity=".8"/>
+  </svg>
+</div></section>
+
+<style>
+.sec{padding-block:clamp(44px,7vw,80px)}
+.sub{color:var(--mute);margin:8px 0 28px;max-width:65ch}
+.vwrap{max-width:960px}
+.vframe{position:relative;aspect-ratio:16/9;background:var(--dark);border-radius:20px;overflow:hidden}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vposter{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:var(--dark);cursor:pointer;display:block}
+.vposter:focus-visible{outline:4px solid var(--o4);outline-offset:-8px}
+.vbrand,.vimg{position:absolute;inset:0;width:100%;height:100%}
+.vbrand svg{width:100%;height:100%;display:block}
+.vimg{object-fit:cover}
+.vplay{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--o2);color:#1a1a1a;display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:transform .15s}
+.vposter:hover .vplay{transform:scale(1.08)}
+.vmeta{margin-top:16px}
+.vmeta h3{font-size:clamp(20px,2.6vw,26px)}
+.vmeta p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.recbox{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);max-width:960px}
+.recbox h3{font-size:clamp(20px,2.6vw,24px);margin-bottom:8px}
+.recbox p{margin:0 0 14px;color:var(--mute)}
+.recbox .empty{margin:0}
+</style>
+<section class="sec" id="videos"><div class="wrap">
+  <h2>วิดีโอ</h2>
+  <p class="sub">ดูวิดีโอแนะนำหลักสูตร และเปิดวิดีโอบันทึกการเรียนย้อนหลังได้ที่นี่</p>
+  <div id="vbox"></div>
+  <div class="recbox" id="rec"></div>
+</div></section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.q{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;transition:transform .15s,border-color .15s}
+a.q:hover{transform:translateY(-2px);border-color:var(--o2)}
+.q.off{border-style:dashed}
+.q .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--o2);color:#1a1a1a;margin-bottom:6px}
+.q b{font:600 18px var(--f)}
+.q .d{color:var(--mute);font-size:15px;line-height:1.5}
+.q .soon,.q .mini{align-self:flex-start;margin-top:6px}
+/* ปุ่มของทุกการ์ดอยู่ล่างสุด จึงเรียงตรงกันทั้งแถว */
+.q>.mini,.q>.soon{margin-top:auto}
+.q>.code{margin-bottom:12px}
+.code{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.code kbd{font:600 18px ui-monospace,monospace;background:var(--bg);border:1px dashed var(--o3);padding:2px 10px;border-radius:8px;letter-spacing:.06em}
+.copy{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.alt .copy{background:var(--bg)}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+</style>
+<section class="sec alt" id="links"><div class="wrap">
+  <h2>ลิงก์ด่วน ทุกอย่างอยู่ที่นี่</h2>
+  <p class="sub">บันทึกหน้านี้ไว้ แล้วกลับมาใช้ได้ทุกครั้งที่เรียน</p>
+  <div class="qgrid" id="qgrid"></div>
+</div></section>
+
+<style>
+.nextbox{background:var(--dark);color:#fff;border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-bottom:32px;max-width:960px}
+.nextbox h3{display:inline-block;background:var(--o2);color:#1d1d1d;font:700 15px var(--f);padding:4px 14px;border-radius:999px;margin-bottom:12px}
+.nextbox p{margin:0}
+.nextbox .nbt{font:700 clamp(22px,3.2vw,30px) var(--f);line-height:1.45}
+.nextbox .nbw{color:#d0d0d0;margin-top:4px}
+.nextbox .count{font:700 clamp(20px,3vw,28px) var(--f);color:var(--o4);margin-top:12px}
+.nextbox .soon{background:#3a3a3a;border-color:#5a5a5a;color:#e5e5e5}
+.slh{font-size:clamp(20px,2.6vw,24px);margin:0}
+.sdet{max-width:960px}
+.sdet summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.sdet summary::-webkit-details-marker{display:none}
+.sdet summary::after{content:"+";font:700 26px var(--f);color:var(--o2);flex:none}
+.sdet[open] summary::after{content:"–"}
+.sdet[open] summary{margin-bottom:14px}
+#scount{font-weight:500;color:var(--mute);font-size:.8em;margin-left:8px}
+.slist{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:960px}
+.sess{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.sess .sb{flex:1 1 260px}
+.sess b{display:block;font:600 17px var(--f);line-height:1.4}
+.sess .when,.sess .who{display:block;font-size:15px;color:var(--mute)}
+.sess.past b{color:var(--mute);font-weight:500}
+.badge{flex:none;font-size:13.5px;font-weight:600;border-radius:999px;padding:0 12px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.badge.live{background:var(--o2);border-color:var(--o2);color:#1a1a1a}
+</style>
+<section class="sec" id="schedule"><div class="wrap">
+  <h2>ตารางเรียน</h2>
+  <p class="sub">เวลาทั้งหมดเป็นเวลาประเทศไทย</p>
+  <div id="next"></div>
+  <details class="sdet"><summary><h3 class="slh">คาบเรียนทั้งหมด<span id="scount"></span></h3></summary>
+  <ul class="slist" id="slist"></ul>
+  </details>
+</div></section>
+
+<style>
+.prep{background:var(--o2);color:#1d1d1d}
+.prep h2{color:#1d1d1d}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.plist li{background:#fff;color:#333;border-radius:16px;padding:18px 18px 16px;font-size:15.5px;line-height:1.55}
+.plist b{display:block;font:600 17px var(--f);margin-bottom:4px;color:#1d1d1d}
+.plist .mini{margin-top:8px;color:#1d1d1d;border-color:#777}
+</style>
+<section class="sec prep" id="prep"><div class="wrap">
+  <h2>ก่อนวันเรียน เตรียมให้พร้อม</h2>
+  <ul class="plist">
+    <li><b>บัญชี Google</b>ใช้อีเมลเดียวกับที่ลงทะเบียนไว้ และใช้บัญชีเดียวตลอดหลักสูตร ถ้าไม่ใช่ Gmail ให้สร้างบัญชี Google จากอีเมลเดิมก่อน<br><a class="mini" href="#guide-account">ดูวิธีสร้างบัญชี Google</a></li>
+    <li><b>คอมพิวเตอร์ + Chrome</b>โน้ตบุ๊กหรือพีซีที่ติดตั้งเบราว์เซอร์ Google Chrome รุ่นล่าสุด</li>
+    <li><b>อินเทอร์เน็ตที่เสถียร</b>แนะนำ Wi-Fi หรือสายแลน เพื่อไม่ให้หลุดระหว่างเรียน</li>
+    <li><b>หูฟังพร้อมไมโครโฟน</b>และกล้องเว็บแคมสำหรับ<span class="nb">เช็กชื่อ</span></li>
+    <li><b>บัญชีเครื่องมือ AI</b>สมัครใช้งานล่วงหน้าตามที่ผู้สอนแจ้งใน Classroom</li>
+  </ul>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin:0 -4px 18px}
+.tab{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15.5px var(--f);cursor:pointer;white-space:nowrap;max-width:min(80vw,340px);overflow:hidden;text-overflow:ellipsis}
+.alt .tab{background:var(--bg)}
+.tab[aria-selected=true]{background:#333;color:#fff;border-color:#333}
+:root[data-theme=dark] .tab[aria-selected=true]{background:var(--o2);color:#1a1a1a;border-color:var(--o2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-selected=true]{background:var(--o2);color:#1a1a1a;border-color:var(--o2)}}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(18px,3vw,36px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,40px)}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(22px,3vw,28px);margin-bottom:16px}
+.panel .lead{margin:-4px 0 18px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 54px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--o2);color:#1a1a1a;display:grid;place-items:center;font:700 17px var(--f)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:var(--line)}
+.steps b{font-weight:600}
+.steps .mini{display:flex;width:fit-content;margin-top:6px}
+.side{background:var(--bg);border-radius:18px;padding:20px 22px;align-self:start}
+.side h4{font:600 17px var(--f);margin:0 0 8px}
+.side ul{margin:0;padding-left:20px}
+.side li{margin-bottom:6px}
+.side+.side{margin-top:12px}
+.side .mini{display:flex;width:fit-content;margin-top:8px}
+.tag{display:inline-block;font-size:13.5px;background:var(--o4);color:#1a1a1a;border-radius:6px;padding:0 8px;font-weight:600}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="guide" style="padding-top:clamp(44px,7vw,80px)"><div class="wrap">
+  <h2>ขั้นตอนการเข้าเรียนและส่งงาน</h2>
+  <p class="sub">เลือกหัวข้อที่ต้องการ ทำตามทีละขั้น</p>
+  <div class="tabs" role="tablist" aria-label="หัวข้อขั้นตอน">
+    <button class="tab" role="tab" id="t-account" aria-controls="guide-account" aria-selected="false" tabindex="-1">บัญชี Google</button>
+    <button class="tab" role="tab" id="t-classroom" aria-controls="guide-classroom" aria-selected="true">เข้าร่วม Classroom</button>
+    <button class="tab" role="tab" id="t-meet" aria-controls="guide-meet" aria-selected="false" tabindex="-1">เข้าห้อง Meet</button>
+    <button class="tab" role="tab" id="t-check" aria-controls="guide-check" aria-selected="false" tabindex="-1"><span class="nb">เช็กชื่อ</span></button>
+    <button class="tab" role="tab" id="t-drive" aria-controls="guide-drive" aria-selected="false" tabindex="-1">ส่งงานใน Drive</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="guide-account" aria-labelledby="t-account" hidden>
+    <div>
+      <h3>สร้างบัญชี Google จากอีเมลเดิมของคุณ</h3>
+      <p class="lead">Classroom ต้องใช้บัญชี Google ถ้าคุณลงทะเบียนด้วย Hotmail, Outlook, อีเมลที่ทำงาน หรืออีเมลอื่นที่ไม่ใช่ Gmail ให้ทำตามขั้นตอนนี้ก่อน ถ้าใช้ Gmail อยู่แล้วข้ามได้เลย</p>
+      <ol class="steps">
+        <li>เปิด <b>accounts.google.com/signup</b> ในเบราว์เซอร์</li>
+        <li>กรอก <b>ชื่อและนามสกุล</b> แล้วกด ถัดไป (ถ้า Google ถามวันเกิดและเพศ ให้กรอกตามจริง)</li>
+        <li>ในขั้นตอนเลือกอีเมล ให้เลือก <b>ใช้อีเมลที่มีอยู่</b></li>
+        <li>พิมพ์อีเมล <b>เดียวกับที่ลงทะเบียนหลักสูตร</b> ให้ตรงทุกตัวอักษร</li>
+        <li>เปิดกล่องอีเมลนั้น หา <b>รหัสยืนยัน</b> ที่ Google ส่งไป แล้วนำมากรอก</li>
+        <li>ตั้ง <b>รหัสผ่าน</b> แล้วทำตามขั้นตอนที่เหลือจนเสร็จ</li>
+      </ol>
+    </div>
+    <div>
+      <div class="side"><h4>ไม่ต้องสร้าง Gmail ใหม่</h4>บัญชี Google สร้างจากอีเมลเดิมได้เลย ทีมงานจะแชร์โฟลเดอร์และวิดีโอไปที่อีเมลที่คุณลงทะเบียนไว้</div>
+      <div class="side"><h4>Google บอกว่าอีเมลนี้มีบัญชีอยู่แล้ว?</h4>แสดงว่าคุณมีบัญชี Google แล้ว ไม่ต้องสร้างใหม่ เพียง <b>ลงชื่อเข้าใช้</b> ด้วยอีเมลนั้น</div>
+      <div class="side"><h4>อีเมลที่ทำงานสร้างไม่ได้?</h4>บางหน่วยงานปิดกั้นไว้ ให้สร้างบัญชีด้วย Gmail แทน แล้วอีเมลแจ้งทีมงานเพื่อย้ายสิทธิ์เข้าถึงมาที่ Gmail นั้น (อีเมลทีมงานอยู่ท้ายหน้านี้)</div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="guide-classroom" aria-labelledby="t-classroom">
+    <div>
+      <h3>เข้าร่วม Google Classroom</h3>
+      <ol class="steps">
+        <li>เปิด <b>classroom.google.com</b> แล้วลงชื่อเข้าใช้ด้วยบัญชี Google ที่ใช้อีเมลที่ลงทะเบียนไว้ ตรวจดูที่รูปโปรไฟล์มุมขวาบนว่าเป็นบัญชีที่ถูกต้อง</li>
+        <li>คลิกปุ่ม <b>+</b> ที่มุมขวาบน แล้วเลือก <b>เข้าร่วมชั้นเรียน</b></li>
+        <li>พิมพ์ <b>รหัสชั้นเรียน</b> (ดูที่ลิงก์ด่วนด้านบน) แล้วคลิก <b>เข้าร่วม</b></li>
+        <li>เมื่อเข้าได้แล้ว ดูประกาศที่แท็บ <b>สตรีม</b> และดูงานที่ได้รับมอบหมายที่แท็บ <b>งานของชั้นเรียน</b></li>
+      </ol>
+    </div>
+    <div>
+      <div class="side"><h4>ใช้บนมือถือ</h4><ul><li>ติดตั้งแอป Google Classroom</li><li>แตะ <b>+</b> แล้วเลือก <b>เข้าร่วมชั้นเรียน</b></li><li>ใส่รหัสชั้นเรียน แล้วแตะ <b>เข้าร่วม</b></li></ul></div>
+      <div class="side"><h4>เข้าไม่ได้?</h4>บัญชีของหน่วยงานบางแห่งเข้าชั้นเรียนภายนอกไม่ได้ ให้ใช้ Gmail แทน แล้วอีเมลแจ้งทีมงานเพื่อย้ายสิทธิ์ ถ้าอีเมลที่ลงทะเบียนไม่ใช่ Gmail ให้สร้างบัญชี Google ก่อน<a class="mini" href="#guide-account">ดูวิธีสร้างบัญชี Google</a></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="guide-meet" aria-labelledby="t-meet" hidden>
+    <div>
+      <h3>เข้าห้องเรียนออนไลน์ Google Meet</h3>
+      <ol class="steps">
+        <li>เข้าก่อนเวลาเรียน <b>10 นาที</b> โดยคลิกลิงก์ <b>Google Meet</b> ในหน้านี้ หรือลิงก์ที่ส่วนหัวของ Classroom</li>
+        <li>ลงชื่อเข้าใช้ Google ด้วย <b>อีเมลที่ลงทะเบียนไว้</b> เพื่อให้ทีมงานจับคู่รายชื่อและเช็กการเข้าเรียนได้</li>
+        <li>ในหน้าตรวจสอบก่อนเข้าห้อง ทดสอบไมโครโฟนและกล้อง แล้ว <b>ปิดไมโครโฟน</b> ไว้ก่อน</li>
+        <li>คลิก <b>เข้าร่วมเลย</b> หรือ <b>ขอเข้าร่วม</b> แล้วรอผู้สอนอนุญาตให้เข้าห้อง</li>
+      </ol>
+    </div>
+    <div>
+      <div class="side"><h4>มารยาทในห้องเรียน</h4><ul><li>ปิดไมโครโฟนเมื่อไม่ได้พูด</li><li>กดปุ่ม <b>ยกมือ</b> เมื่อต้องการถาม</li><li>พิมพ์คำถามในช่อง <b>แชต</b> ได้ตลอด</li></ul></div>
+      <div class="side"><h4>ใช้บนมือถือ</h4>ติดตั้งแอป Google Meet แล้วแตะลิงก์ห้องเรียน หรือใส่รหัสการประชุม</div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="guide-check" aria-labelledby="t-check" hidden>
+    <div>
+      <h3><span class="nb">เช็กชื่อ</span>ด้วยพื้นหลังของหลักสูตร</h3>
+      <p class="lead">ผู้สอนจะบันทึกภาพหน้าจอที่เห็นหน้าคุณพร้อมพื้นหลังของหลักสูตร แล้วทีมงานตรวจซ้ำกับบันทึกการเข้าห้องตามอีเมล จึงต้องเข้าห้องด้วยอีเมลที่ลงทะเบียนและอยู่จนจบคาบ</p>
+      <ol class="steps">
+        <li>เลือกและดาวน์โหลดภาพพื้นหลังของหลักสูตร 1 แบบ จากส่วนพื้นหลัง Meet ด้านล่าง<a class="mini" href="#bg">ไปที่ส่วนพื้นหลัง Meet</a></li>
+        <li>ใน Meet คลิก <b>⋮ ตัวเลือกเพิ่มเติม</b> แล้วเลือก <b>ใช้เอฟเฟกต์ภาพ</b></li>
+        <li>ในหัวข้อ <b>พื้นหลัง</b> คลิก <b>+</b> เพื่ออัปโหลดภาพพื้นหลังที่ดาวน์โหลดไว้</li>
+        <li>เมื่อเริ่มคาบ <b>เปิดกล้อง</b> พร้อมพื้นหลังของหลักสูตรไว้ตลอดช่วง<span class="nb">เช็กชื่อ</span></li>
+        <li>เข้าห้องด้วย <b>อีเมลที่ลงทะเบียน</b> และอยู่จนจบคาบ</li>
+      </ol>
+    </div>
+    <div>
+      <div class="side"><h4>เคล็ดลับ</h4><ul><li>ตั้งพื้นหลังไว้ก่อนเข้าห้อง ในหน้าตรวจสอบก่อนเข้าห้องได้เลย</li><li>นั่งในที่มีแสงสว่างหน้ากล้อง ให้เห็นหน้าชัด</li></ul></div>
+      <div class="side"><h4>ไม่มีเมนูพื้นหลัง?</h4>ใช้ Chrome บนคอมพิวเตอร์ เครื่องหรือเบราว์เซอร์บางรุ่นไม่รองรับการเปลี่ยนพื้นหลัง</div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="guide-drive" aria-labelledby="t-drive" hidden>
+    <div>
+      <h3>ส่งงานใน Google Drive</h3>
+      <p class="lead">โฟลเดอร์ส่งงานของหลักสูตรมีโมดูล 1–5 ในแต่ละโมดูลมีโฟลเดอร์ของผู้เรียนทุกคน คุณอัปโหลดได้เฉพาะในโฟลเดอร์ที่มีชื่อของคุณ</p>
+      <ol class="steps">
+        <li>ตั้งชื่อไฟล์ตามรูปแบบ <b>โมดูลที่_ชื่องาน_ชื่อ-นามสกุล</b> เช่น <span class="tag">M1_แบบฝึกหัด1_สมชาย-ใจดี.pdf</span> ใช้ชื่องานตามที่ผู้สอนกำหนด</li>
+        <li>เปิด <b>โฟลเดอร์ส่งงาน</b> แล้วดับเบิลคลิกโฟลเดอร์ของโมดูลที่ต้องการส่ง เช่น <b>โมดูล 1</b><span id="hwbtn"></span></li>
+        <li>ดับเบิลคลิกโฟลเดอร์ที่มีชื่อของคุณ เช่น <span class="tag">โมดูล 1 – คุณสมชาย ใจดี</span></li>
+        <li>คลิก <b>+ ใหม่</b> แล้วเลือก <b>อัปโหลดไฟล์</b> หรือลากไฟล์มาวางในหน้าต่างโฟลเดอร์</li>
+        <li>รอจนอัปโหลดเสร็จ แล้วตรวจว่าไฟล์อยู่ในโฟลเดอร์ที่ถูกต้อง</li>
+      </ol>
+    </div>
+    <div>
+      <div class="side"><h4>ทุกคนในหลักสูตรเห็นงานได้</h4>ผู้เรียนทุกคนเปิดดูงานของกันและกันได้ แต่แก้ไขหรืออัปโหลดได้เฉพาะในโฟลเดอร์ของตัวเอง</div>
+      <div class="side"><h4>เปิดไม่ได้หรือขึ้นว่าต้องขอสิทธิ์?</h4>ตรวจที่รูปโปรไฟล์มุมขวาบนว่าลงชื่อเข้าใช้ด้วยอีเมลที่ลงทะเบียนไว้ ถ้าไม่ใช่ ให้สลับบัญชีแล้วเปิดลิงก์ใหม่ ถ้ายังไม่ได้ ไม่ต้องกดขอสิทธิ์ ให้อีเมลแจ้งทีมงาน</div>
+      <div class="side"><h4>ส่งผ่าน Classroom แทนได้</h4>เปิดงานในแท็บ <b>งานของชั้นเรียน</b> คลิก <b>+ เพิ่มหรือสร้าง</b> เลือกไฟล์ แล้วคลิก <b>ส่งงาน</b></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sframe{position:relative;aspect-ratio:16/9;background:var(--dark);border-radius:16px;overflow:hidden}
+.sframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#e5e5e5;font:600 clamp(16px,2.4vw,22px) var(--f)}
+.spanel{max-width:960px}
+</style>
+<section class="sec alt" id="slides"><div class="wrap">
+  <h2>สไลด์ประกอบการเรียน</h2>
+  <p class="sub">ดูสไลด์ได้ในหน้านี้ หรือเปิดในแท็บใหม่เพื่อดูเต็มจอ</p>
+  <div id="sbox"></div>
+</div></section>
+
+<style>
+.bgsec{background:var(--dark);color:#fff}
+.bgsec .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.bgsec .sub{color:#c9c9c9;margin-bottom:18px}
+.bgsec .note{color:#c9c9c9;margin-top:10px}
+.shot{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bgview{position:relative}
+.bgnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:700 26px/1 var(--f);cursor:pointer;display:grid;place-items:center}
+.bgnav:hover{background:rgba(0,0,0,.8)}
+.bgnav.prev{left:10px}.bgnav.next{right:10px}
+.bgthumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;margin-top:12px}
+.bgthumbs button{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;min-height:44px;opacity:.75}
+.bgthumbs button:hover{opacity:1}
+.bgthumbs button[aria-current=true]{border-color:var(--o2);opacity:1}
+.bgthumbs img{display:block;width:100%;height:auto}
+.bgsec .cta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.bgcount{font-weight:600;margin:0}
+@media(max-width:820px){.bgsec .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec bgsec" id="bg"><div class="wrap">
+  <div class="bgcar" id="bgcar" role="region" aria-roledescription="carousel" aria-label="ภาพพื้นหลัง Meet ของหลักสูตร">
+    <div class="bgview">
+      <img class="shot" id="bgimg" alt="" width="1706" height="960">
+      <button class="bgnav prev" type="button" id="bgprev" aria-label="แบบก่อนหน้า">‹</button>
+      <button class="bgnav next" type="button" id="bgnext" aria-label="แบบถัดไป">›</button>
+    </div>
+    <div class="bgthumbs" id="bgthumbs"></div>
+  </div>
+  <div>
+    <h2>พื้นหลัง Meet สำหรับ<span class="nb">เช็กชื่อ</span></h2>
+    <p class="sub">เลือกพื้นหลังของหลักสูตร 1 แบบ แล้วดาวน์โหลดไปตั้งเป็นพื้นหลังใน Google Meet ทุกคนใช้พื้นหลังของหลักสูตร เพื่อให้<span class="nb">เช็กชื่อ</span>จากภาพหน้าจอได้ง่าย</p>
+    <p class="bgcount" id="bgcount" aria-live="polite"></p>
+    <div class="cta">
+      <a class="btn b1" id="bgdl" href="#bg">ดาวน์โหลดแบบนี้</a>
+      <span id="bgfolder"></span>
+    </div>
+    <p class="note">ถ้าใช้มือถือ ให้กดค้างที่ภาพแล้วเลือกบันทึกรูปภาพ</p>
+    <p class="note">Meet จะแสดงตัวอักษรกลับด้านเฉพาะบนหน้าจอของคุณเท่านั้น คนอื่นในห้องเห็นตัวอักษรถูกต้อง</p>
+  </div>
+</div></section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.r{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
+a.r:hover{border-color:var(--o2)}
+.r.off{border-style:dashed}
+.r i{flex:none;width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font:700 12px var(--f);font-style:normal;color:var(--o1)}
+.alt .r i{background:var(--card)}
+.r b{display:block;font-weight:600;line-height:1.4}
+.r .nt{display:block;font-size:14.5px;color:var(--mute)}
+.r .soon{margin-top:4px}
+</style>
+<section class="sec" id="res"><div class="wrap">
+  <h2>เอกสารและแหล่งเรียนรู้</h2>
+  <p class="sub">ดาวน์โหลดได้ตลอดหลักสูตร เอกสารใหม่จะแจ้งใน Classroom ด้วย</p>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+
+<style>
+.faq{background:var(--card);border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 17px var(--f);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 24px var(--f);color:var(--o2);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--mute);max-width:70ch}
+.faq details .mini{margin-bottom:16px}
+.faq .faqend{margin:24px 0 0;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.fq{max-width:860px}
+</style>
+<section class="sec faq" id="faq"><div class="wrap fq">
+  <h2 style="margin-bottom:20px">คำถามที่พบบ่อย</h2>
+  <details><summary>ใส่รหัสชั้นเรียนแล้วเข้าไม่ได้</summary><p>ตรวจว่าลงชื่อเข้าใช้ด้วยบัญชี Google ที่ใช้อีเมลเดียวกับที่ลงทะเบียน (ดูที่รูปโปรไฟล์มุมขวาบน) และพิมพ์รหัสถูกต้องทุกตัว ถ้าอีเมลที่ลงทะเบียนไม่ใช่ Gmail ให้สร้างบัญชี Google จากอีเมลเดิมก่อน ถ้าหน่วยงานจำกัดการเข้าชั้นเรียนภายนอก ให้ใช้ Gmail แทน แล้วอีเมลแจ้งทีมงานเพื่อย้ายสิทธิ์</p><a class="mini" href="#guide-account">ดูวิธีสร้างบัญชี Google</a></details>
+  <details><summary>ไมโครโฟนหรือกล้องไม่ทำงานใน Meet</summary><p>คลิกไอคอนกล้องในแถบที่อยู่ของ Chrome แล้วเลือก "อนุญาต" จากนั้นคลิก ⋮ ตัวเลือกเพิ่มเติม › การตั้งค่า › เสียงและวิดีโอ เพื่อเลือกอุปกรณ์ที่ถูกต้อง ปิดโปรแกรมอื่นที่ใช้กล้องอยู่ เช่น Zoom หรือ Teams</p></details>
+  <details><summary>ไม่เห็นเมนูเปลี่ยนพื้นหลัง</summary><p>ใช้ Google Chrome บนคอมพิวเตอร์ และอัปเดตเป็นรุ่นล่าสุด คอมพิวเตอร์บางรุ่นที่สเปกไม่พอจะไม่แสดงเมนูนี้ ถ้ายังไม่ได้ให้แจ้งทีมงานในแชต</p></details>
+  <details><summary>หาโฟลเดอร์ส่งงานไม่เจอ หรืออัปโหลดงานไม่ได้</summary><p>กดลิงก์ โฟลเดอร์ส่งงาน เปิดโมดูลที่ต้องการ แล้วหาโฟลเดอร์ที่มีชื่อของคุณ ถ้าเปิดไม่ได้หรืออัปโหลดไม่ได้ ให้ตรวจว่ารูปโปรไฟล์มุมขวาบนเป็นอีเมลที่ลงทะเบียน ถ้ายังไม่ได้ ให้ส่งผ่านงานใน Classroom แทน และแจ้งทีมงาน</p><a class="mini" href="#guide-drive">ดูขั้นตอนส่งงาน</a></details>
+  <details><summary>กดเปิดไฟล์แล้วขึ้นว่าต้องขอสิทธิ์เข้าถึง</summary><p>ไฟล์และวิดีโอของหลักสูตรเปิดได้เฉพาะอีเมลที่ลงทะเบียนไว้ ตรวจที่รูปโปรไฟล์มุมขวาบนว่าลงชื่อเข้าใช้ด้วยอีเมลนั้น ถ้าไม่ใช่ ให้สลับบัญชีแล้วเปิดลิงก์ใหม่ ถ้ายังขึ้นเหมือนเดิม ไม่ต้องกดขอสิทธิ์ซ้ำ ให้อีเมลบอกทีมงานว่าคุณใช้อีเมลอะไรลงชื่อเข้าใช้</p></details>
+  <details><summary>ขาดเรียนหรือเข้าห้องไม่ทัน ทำอย่างไร</summary><p>ดูวิดีโอบันทึกการเรียนย้อนหลังได้ที่ส่วนวิดีโอ (เปิดได้เมื่อลงชื่อเข้าใช้ด้วยอีเมลที่ลงทะเบียน) และแจ้งทีมงานทางอีเมล เพื่อตรวจการเข้าเรียนและนัดส่งงานชดเชย</p></details>
+  <p class="faqend" id="faqend"></p>
+</div></section>
+</main>
+
+<style>
+.foot{background:var(--dark);color:#cfcfcf;padding-block:32px;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.foot b{color:#fff;font-family:var(--f)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.foot .soon{background:#3a3a3a;border-color:#5a5a5a;color:#e5e5e5}
+</style>
+<footer class="foot"><div class="wrap">
+  <div><b>ติดต่อทีมงาน</b> · อีเมล: <span id="contact"></span></div>
+  <div>หลักสูตรพัฒนาสมรรถนะบุคลากรสำนักงานด้วยปัญญาประดิษฐ์เชิงสร้างสรรค์</div>
+</div></footer>
+
+<script>
+// ลิงก์ที่ไม่อยากให้อยู่ใน Git ให้เว้นว่างไว้ แล้วตั้งใน environment variables (ดู .env.example) ค่าใน env จะมาแทนค่าที่นี่
+// ตั้งค่าเนื้อหาทั้งหมดของหน้านี้ที่นี่ ค่าว่าง "" หรือ [] คือยังไม่กำหนด หน้าเว็บจะแสดง "เร็ว ๆ นี้"
+const CONFIG = {
+  // รหัสชั้นเรียน Google Classroom (ใช้พิมพ์ตอนเข้าร่วม)
+  classCode: "",
+  // ลิงก์เข้าห้อง Google Classroom
+  classroomUrl: "",
+  // ลิงก์ห้องเรียนออนไลน์ Google Meet (ใช้เป็นค่าเริ่มต้นของทุกคาบ)
+  meetUrl: "",
+  // ลิงก์โฟลเดอร์งานผู้เรียน (โฟลเดอร์หลักที่มีโมดูล 1–5) ตั้งใน env ชื่อ HOMEWORK_URL
+  homeworkUrl: "",
+  // ลิงก์โฟลเดอร์เอกสารประกอบการเรียน (ถ้าว่าง ปุ่มจะพาไปส่วนเอกสารในหน้านี้)
+  materialsUrl: "",
+  // ลิงก์โฟลเดอร์วิดีโอบันทึกการเรียนย้อนหลัง
+  recordingsUrl: "",
+  // ภาพพื้นหลัง Meet ที่แสดงและให้ดาวน์โหลดในหน้านี้ (ไฟล์อยู่ในโฟลเดอร์ bg/)
+  backgrounds: [
+    { src: "bg/meet-1.jpg" },
+    { src: "bg/meet-2.jpg" },
+    { src: "bg/meet-3.jpg" },
+    { src: "bg/meet-4.jpg" }
+  ],
+  // ลิงก์โฟลเดอร์ภาพพื้นหลัง Meet (ไม่บังคับ)
+  backgroundFolderUrl: "",
+  // อีเมลติดต่อทีมงาน
+  contactEmail: "",
+  // วิดีโอแนะนำหลักสูตร: รองรับลิงก์ YouTube, Google Drive, Canva
+  introVideo: {
+    title: "แนะนำขั้นตอนสำหรับผู้เรียน", // ชื่อวิดีโอ
+    url: "", // ลิงก์วิดีโอ: ตั้งใน env ชื่อ INTRO_VIDEO_URL
+    date: "", // วันที่เผยแพร่ เช่น 2027-01-05 (ไม่บังคับ)
+    duration: "" // ความยาว เช่น 12 นาที (ไม่บังคับ)
+  },
+  // รายการคาบเรียน: start/end ใส่เวลาไทย เช่น 2027-01-09T09:00:00+07:00 (ถ้าไม่ใส่ end จะนับเป็น 3 ชั่วโมง)
+  sessions: [
+    { title: "ปฐมนิเทศ", start: "2026-12-19T09:00:00+07:00", end: "2026-12-19T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "สอบวัดสมรรถนะ", start: "2027-01-09T09:00:00+07:00", end: "2027-01-09T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 1 – ครั้งที่ 1", start: "2027-01-16T09:00:00+07:00", end: "2027-01-16T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 1 – ครั้งที่ 2", start: "2027-01-23T09:00:00+07:00", end: "2027-01-23T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 2 – ครั้งที่ 1", start: "2027-01-30T09:00:00+07:00", end: "2027-01-30T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 2 – ครั้งที่ 2", start: "2027-02-06T09:00:00+07:00", end: "2027-02-06T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 3 – ครั้งที่ 1", start: "2027-02-13T09:00:00+07:00", end: "2027-02-13T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 3 – ครั้งที่ 2", start: "2027-02-27T09:00:00+07:00", end: "2027-02-27T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 4 – ครั้งที่ 1", start: "2027-03-06T09:00:00+07:00", end: "2027-03-06T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 4 – ครั้งที่ 2", start: "2027-03-13T09:00:00+07:00", end: "2027-03-13T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 4 – ครั้งที่ 3", start: "2027-03-20T09:00:00+07:00", end: "2027-03-20T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 5 – ครั้งที่ 1", start: "2027-03-27T09:00:00+07:00", end: "2027-03-27T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 5 – ครั้งที่ 2", start: "2027-04-03T09:00:00+07:00", end: "2027-04-03T16:00:00+07:00", trainer: "", meetUrl: "" },
+    { title: "โมดูล 5 – ครั้งที่ 3", start: "2027-04-24T09:00:00+07:00", end: "2027-04-24T16:00:00+07:00", trainer: "", meetUrl: "" }
+  ],
+  // ชุดสไลด์: ลิงก์ Canva (ต้องเป็นลิงก์ดู /view) หรือ Google Slides
+  decks: [
+    { title: "วิธีใช้ระบบฝึกอบรม SkillHUB", url: "" }, // env: DECK_1_URL
+    { title: "วิธีใช้ Google Classroom, Meet และ Drive", url: "" } // env: DECK_2_URL
+  ],
+  // เอกสารและแหล่งเรียนรู้: type คือป้ายสั้น ๆ เช่น PDF, DOC
+  // url ใส่ชื่อค่าด้านบนได้ เช่น "recordingsUrl" เพื่อใช้ลิงก์เดียวกับปุ่ม (ลิงก์จึงอยู่ใน env ไม่อยู่ใน Git)
+  documents: [
+    { type: "PDF", title: "สไลด์ประกอบการบรรยาย", note: "รวมทุกหัวข้อของหลักสูตร", url: "" },
+    { type: "DOC", title: "คู่มือการเขียนคำสั่ง (Prompt)", note: "สูตรและตัวอย่างสำหรับงานเอกสาร", url: "" },
+    { type: "XLS", title: "แบบฝึกหัดวิเคราะห์ข้อมูลด้วย AI", note: "ไฟล์ตัวอย่างสำหรับฝึกในชั้นเรียน", url: "" },
+    { type: "AI", title: "รายชื่อเครื่องมือ AI ที่ใช้ในหลักสูตร", note: "ลิงก์สมัครและวิธีเริ่มใช้งาน", url: "" },
+    { type: "VDO", title: "คลิปบันทึกการเรียนย้อนหลัง", note: "อัปโหลดหลังจบแต่ละคาบ", url: "recordingsUrl" },
+    { type: "✓", title: "เกณฑ์การประเมินและรับเกียรติบัตร", note: "เวลาเรียนและงานที่ต้องส่ง", url: "" }
+  ]
+};
+</script>
+<!-- ENV -->
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// สร้างองค์ประกอบด้วย textContent เสมอ ไม่ใช้ innerHTML กับค่าจาก CONFIG
+const h=(tag,a,...kids)=>{const e=document.createElement(tag);if(a)for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids){if(c==null||c===false)continue;e.append(c)}return e};
+const S=v=>typeof v==='string'?v.trim():'';
+const safeUrl=v=>{const s=S(v);if(!s)return '';try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch(e){return ''}};
+const soon=()=>h('span',{class:'soon'},'เร็ว ๆ นี้');
+const ext=url=>({href:url,target:'_blank',rel:'noopener'});
+let failed=false;
+const run=f=>{try{f()}catch(e){failed=true;console.error(e)}};
+
+/*embedInfo:start*/
+function embedInfo(url){
+  let u;
+  try{u=new URL(String(url==null?'':url).trim())}catch(e){return null}
+  if(u.protocol!=='https:'&&u.protocol!=='http:')return null;
+  const host=u.hostname.toLowerCase();
+  const seg=u.pathname.split('/').filter(Boolean);
+  const ID=/^[\w-]+$/;
+  const out=(kind,embed,open,poster)=>({kind:kind,embed:embed||'',open:open||u.href,poster:poster||''});
+  let yt='';
+  if(host==='youtu.be')yt=seg[0]||'';
+  else if(host==='youtube.com'||host==='www.youtube.com'||host==='m.youtube.com'||host==='youtube-nocookie.com'||host==='www.youtube-nocookie.com'){
+    if(seg[0]==='watch')yt=u.searchParams.get('v')||'';
+    else if(seg[0]==='shorts'||seg[0]==='live'||seg[0]==='embed')yt=seg[1]||'';
+  }
+  if(/^[\w-]{11}$/.test(yt))return out('youtube','https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0','https://www.youtube.com/watch?v='+yt,'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg');
+  if(host==='drive.google.com'){
+    let id='';
+    if(seg[0]==='file'&&seg[1]==='d')id=seg[2]||'';
+    else if(seg[0]==='open'||seg[0]==='uc')id=u.searchParams.get('id')||'';
+    if(ID.test(id))return out('drive','https://drive.google.com/file/d/'+id+'/preview','https://drive.google.com/file/d/'+id+'/view');
+  }
+  if(host==='canva.com'||host==='www.canva.com'){
+    if(seg[0]==='design'&&ID.test(seg[1]||'')&&ID.test(seg[2]||'')&&(seg[3]==='view'||seg[3]==='watch')){
+      const base='https://www.canva.com/design/'+seg[1]+'/'+seg[2]+'/view';
+      return out('canva',base+'?embed',base);
+    }
+    return null;
+  }
+  if(host==='canva.link')return null;
+  if(host==='docs.google.com'&&seg[0]==='presentation'&&seg[1]==='d'){
+    if(seg[2]==='e'){
+      if(ID.test(seg[3]||'')&&(seg[4]==='pub'||seg[4]==='embed'))return out('slides','https://docs.google.com/presentation/d/e/'+seg[3]+'/embed','https://docs.google.com/presentation/d/e/'+seg[3]+'/pub');
+    }else if(ID.test(seg[2]||''))return out('slides','https://docs.google.com/presentation/d/'+seg[2]+'/embed');
+  }
+  return out('link');
+}
+/*embedInfo:end*/
+
+/* ---------- CONFIG: ตรวจและรวมกับค่าเริ่มต้น ---------- */
+let raw=null,missing=false;
+try{if(typeof CONFIG==='object'&&CONFIG)raw=CONFIG;else missing=true}catch(e){missing=true}
+const cfg=(()=>{
+  const r=raw||{};
+  const o={classCode:S(r.classCode)};
+  ['classroomUrl','meetUrl','materialsUrl','recordingsUrl','backgroundFolderUrl'].forEach(k=>{o[k]=safeUrl(r[k])});
+  o.homeworkUrl=safeUrl(r.homeworkUrl);
+  const em=S(r.contactEmail);
+  o.contactEmail=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(em)?em:'';
+  const iv=r.introVideo&&typeof r.introVideo==='object'?r.introVideo:{};
+  o.introVideo={title:S(iv.title),url:S(iv.url),date:S(iv.date),duration:S(iv.duration)};
+  const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
+  o.sessions=arr(r.sessions);o.decks=arr(r.decks);o.documents=arr(r.documents);
+  const img=v=>{const s=S(v);return /^[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(s)&&!s.includes('..')?s:safeUrl(s)};
+  o.backgrounds=arr(r.backgrounds).map(b=>({src:img(b.src)})).filter(b=>b.src);
+  return o;
+})();
+
+/* ---------- วันที่เวลา (เวลาไทย ปี พ.ศ.) ---------- */
+const TZ='Asia/Bangkok';
+let fDate=null,fDay=null,fTime=null;
+try{
+  fDate=new Intl.DateTimeFormat('th-TH',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  fDay=new Intl.DateTimeFormat('th-TH',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'});
+  fTime=new Intl.DateTimeFormat('th-TH',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+}catch(e){}
+const dStr=d=>fDate?fDate.format(d):d.toISOString().slice(0,10);
+const dayStr=d=>fDay?fDay.format(d):d.toISOString().slice(0,10);
+const tStr=d=>fTime?fTime.format(d):d.toISOString().slice(11,16);
+function parseTH(v){
+  let s=S(v);if(!s)return null;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))s+='T00:00:00';
+  s=s.replace(/^(\d{4}-\d{2}-\d{2})\s+/,'$1T');
+  if(/^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(s))s+='+07:00';
+  const d=new Date(s);return isNaN(d.getTime())?null:d;
+}
+
+/* ---------- แท็บ (ใช้ร่วมกับขั้นตอนและสไลด์) ---------- */
+function tabset(tabs,onShow){
+  const select=(t,focus,user)=>{
+    tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1});
+    onShow(t,!!user);
+    if(focus)t.focus();
+  };
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>select(t,false,true));
+    t.addEventListener('keydown',e=>{
+      let j=-1;const n=tabs.length;
+      if(e.key==='ArrowRight')j=(i+1)%n;else if(e.key==='ArrowLeft')j=(i-1+n)%n;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;
+      if(j<0)return;
+      e.preventDefault();select(tabs[j],true,true);
+    });
+  });
+  return {select,byPanel:id=>tabs.find(x=>x.getAttribute('aria-controls')===id)};
+}
+
+/* ---------- ขั้นตอน (guide) ---------- */
+const gTabs=[...document.querySelectorAll('#guide .tabs .tab')];
+const gPanels=[...document.querySelectorAll('#guide [role=tabpanel]')];
+const guide=tabset(gTabs,(t,user)=>{
+  const id=t.getAttribute('aria-controls');
+  gPanels.forEach(p=>{p.hidden=p.id!==id});
+  if(user)try{history.replaceState(null,'','#'+id)}catch(e){}
+});
+guide.select(guide.byPanel('guide-classroom'),false,false);
+
+const goTo=(el,instant)=>el.scrollIntoView({behavior:instant||reduce()?'instant':'smooth',block:'start'});
+function route(instant){
+  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return}
+  if(!id)return;
+  if(id.startsWith('guide-')){
+    const t=guide.byPanel(id);
+    if(t){guide.select(t,false,false);goTo($('guide'),instant)}
+    return;
+  }
+  const el=document.getElementById(id);
+  if(el&&instant)goTo(el,true);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#guide-"]');if(!a)return;
+  const id=a.getAttribute('href').slice(1);const t=guide.byPanel(id);if(!t)return;
+  e.preventDefault();guide.select(t,false,false);goTo($('guide'),false);
+  try{history.pushState(null,'','#'+id)}catch(err){}
+});
+
+/* ---------- ลิงก์ด่วน ---------- */
+const ICON={
+  class:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>',
+  meet:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4"/></svg>',
+  drive:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
+  doc:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>',
+  rec:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>'
+};
+const icon=k=>{const d=h('div',{class:'ic'});d.innerHTML=ICON[k];return d};
+function linkCard(o){
+  const kids=[icon(o.icon),h('b',null,o.title),h('span',{class:'d'},o.desc)];
+  if(o.url&&o.cta)kids.push(h('span',{class:'mini'},o.cta));
+  if(o.url){
+    const attrs=o.internal?{class:'q',href:o.url}:Object.assign({class:'q'},ext(o.url));
+    return h('a',attrs,...kids);
+  }
+  return h('div',{class:'q off'},...kids,soon());
+}
+function renderLinks(){
+  const g=$('qgrid');g.replaceChildren();
+  // การ์ด Classroom: ปุ่มคัดลอกต้องไม่อยู่ในลิงก์ จึงไม่ทำทั้งการ์ดเป็นลิงก์
+  const c=h('div',{class:'q'},icon('class'),h('b',null,'Google Classroom'),h('span',{class:'d'},'ห้องเรียนสำหรับประกาศ เอกสาร และงานที่มอบหมาย'));
+  const code=h('div',{class:'code'});
+  if(cfg.classCode){
+    const k=h('kbd',null,cfg.classCode);
+    const b=h('button',{class:'copy',type:'button'},'คัดลอกรหัส');
+    let tm=0;
+    b.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(cfg.classCode);b.textContent='คัดลอกแล้ว'}
+      catch(e){b.textContent='คัดลอกไม่ได้ พิมพ์รหัสเอง'}
+      clearTimeout(tm);tm=setTimeout(()=>{b.textContent='คัดลอกรหัส'},2000);
+    });
+    code.append(h('span',{class:'d'},'รหัสชั้นเรียน'),k,b);
+  }else code.append(h('span',{class:'d'},'รหัสชั้นเรียน'),soon());
+  c.append(code);
+  // ปุ่มอยู่ล่างสุดของการ์ด ตรงกับการ์ดอื่น
+  c.append(cfg.classroomUrl?h('a',Object.assign({class:'mini'},ext(cfg.classroomUrl)),'เปิด Classroom'):h('span',{class:'soon'},'ลิงก์ห้องเรียน เร็ว ๆ นี้'));
+  g.append(c,
+    linkCard({icon:'meet',title:'Google Meet',desc:'ห้องเรียนออนไลน์ เข้าก่อนเวลา 10 นาที',url:cfg.meetUrl,cta:'เข้าห้อง Meet'}),
+    linkCard({icon:'drive',title:'โฟลเดอร์ส่งงาน',desc:'โฟลเดอร์งานของหลักสูตร แยกตามโมดูล ใน Google Drive',url:cfg.homeworkUrl,cta:'เปิดโฟลเดอร์ส่งงาน'}),
+    linkCard({icon:'doc',title:'เอกสารประกอบการเรียน',desc:'สไลด์ ชุดคำสั่ง (Prompt) และแบบฝึกหัด',url:cfg.materialsUrl||'#res',internal:!cfg.materialsUrl,cta:'ดูเอกสาร'}),
+    linkCard({icon:'rec',title:'วิดีโอบันทึกการเรียน',desc:'ดูย้อนหลังได้ด้วยอีเมลที่ลงทะเบียน',url:cfg.recordingsUrl,cta:'ดูวิดีโอย้อนหลัง'})
+  );
+  // ปุ่มเปิดโฟลเดอร์ส่งงานในขั้นตอนส่งงาน
+  if(cfg.homeworkUrl)$('hwbtn').replaceChildren(h('a',Object.assign({class:'mini'},ext(cfg.homeworkUrl)),'เปิดโฟลเดอร์ส่งงาน'));
+}
+
+/* ---------- วิดีโอ ---------- */
+const BRAND='<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d1f"/><stop offset=".5" stop-color="#ff6700"/><stop offset="1" stop-color="#ff3c00"/></linearGradient><path id="vs" d="M0-50C6-12 12-6 50 0 12 6 6 12 0 50-6 12-12 6-50 0-12-6-6-12 0-50Z"/></defs><rect width="960" height="540" fill="#2a2a2a"/><circle cx="740" cy="300" r="320" fill="url(#vg)"/><circle cx="740" cy="300" r="240" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-dasharray="6 14"/><use href="#vs" transform="translate(190 140) scale(1.5)" fill="#ff9d1f"/><use href="#vs" transform="translate(120 400) scale(.6)" fill="#fff" opacity=".8"/><use href="#vs" transform="translate(880 90) scale(.7)" fill="#fff"/></svg>';
+function renderVideos(){
+  const box=$('vbox');box.replaceChildren();
+  const v=cfg.introVideo,info=embedInfo(v.url),title=v.title||'วิดีโอแนะนำหลักสูตร';
+  if(!info){
+    box.append(h('div',{class:'empty'},'วิดีโอแนะนำหลักสูตร: ',soon()));
+  }else{
+    const w=h('div',{class:'vwrap'});
+    if(info.kind==='link'){
+      w.append(h('div',{class:'empty'},'วิดีโอนี้ฝังในหน้านี้ไม่ได้ กดปุ่ม “เปิดในแท็บใหม่” เพื่อดู'));
+    }else{
+      const frame=h('div',{class:'vframe'});
+      const btn=h('button',{class:'vposter',type:'button','aria-label':'เล่นวิดีโอ: '+title});
+      const br=h('span',{class:'vbrand'});br.innerHTML=BRAND;
+      btn.append(br);
+      if(info.poster){
+        const im=h('img',{class:'vimg',src:info.poster,alt:'',loading:'lazy'});
+        im.addEventListener('error',()=>im.remove());
+        im.addEventListener('load',()=>{if(im.naturalWidth&&im.naturalWidth<=120)im.remove()});
+        btn.append(im);
+      }
+      const pl=h('span',{class:'vplay'});
+      pl.innerHTML='<svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      btn.append(pl);
+      const player=()=>h('iframe',{src:info.embed,loading:'lazy',title:'วิดีโอ: '+title,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin'});
+      btn.addEventListener('click',()=>{const f=player();frame.replaceChildren(f);f.focus()});
+      // Drive มีปุ่มเล่นของตัวเอง จึงแสดงตัวเล่นเลย จะได้ไม่ต้องกดสองครั้ง
+      frame.append(info.kind==='drive'?player():btn);w.append(frame);
+    }
+    const meta=h('div',{class:'vmeta'},h('h3',null,title));
+    const parts=[];
+    if(v.date){const d=/^\d{4}-\d{2}-\d{2}/.test(v.date)?parseTH(v.date.slice(0,10)):null;parts.push('เผยแพร่ '+(d?dayStr(d):v.date))}
+    if(v.duration)parts.push('ความยาว '+v.duration);
+    if(parts.length)meta.append(h('p',null,parts.join(' · ')));
+    w.append(meta,
+      h('div',{class:'vact'},h('a',Object.assign({class:'btn b3'},ext(info.open)),'เปิดในแท็บใหม่')),
+      h('p',{class:'note'},'ถ้าวิดีโอไม่แสดง ให้คลิก “เปิดในแท็บใหม่”'));
+    box.append(w);
+  }
+  const rec=$('rec');rec.replaceChildren(h('h3',null,'วิดีโอบันทึกการเรียนย้อนหลัง'));
+  if(cfg.recordingsUrl){
+    rec.append(h('p',null,'เปิดได้เมื่อลงชื่อเข้าใช้ Google ด้วยอีเมลที่ลงทะเบียนไว้'),
+      h('a',Object.assign({class:'btn b1'},ext(cfg.recordingsUrl)),'เปิดวิดีโอบันทึกการเรียน'));
+  }else rec.append(h('p',{class:'empty'},'ยังไม่มีวิดีโอบันทึกการเรียน จะเพิ่มหลังจบคาบเรียน'));
+}
+
+/* ---------- ตารางเรียน ---------- */
+let tick=()=>{};
+function renderSchedule(){
+  const sess=cfg.sessions.map((s,i)=>{
+    const st=parseTH(s.start);let en=parseTH(s.end);
+    if(st&&(!en||en<=st))en=new Date(st.getTime()+3*36e5);
+    return {i,title:S(s.title)||'คาบเรียนที่ '+(i+1),trainer:S(s.trainer),meet:safeUrl(s.meetUrl),st,en:st?en:null};
+  }).sort((a,b)=>a.st&&b.st?a.st-b.st||a.i-b.i:a.st?-1:b.st?1:a.i-b.i);
+  const when=s=>{
+    if(!s.st)return null;
+    const same=dStr(s.st)===dStr(s.en);
+    return dStr(s.st)+' · '+tStr(s.st)+'–'+(same?'':dStr(s.en)+' ')+tStr(s.en)+'\u00a0น.';
+  };
+  const list=$('slist');list.replaceChildren();
+  const rows=sess.map(s=>{
+    const body=h('div',{class:'sb'},h('b',null,s.title));
+    const w=when(s);
+    body.append(w?h('span',{class:'when'},w):h('span',{class:'when'},soon()));
+    if(s.trainer)body.append(h('span',{class:'who'},'ผู้สอน: '+s.trainer));
+    const badge=h('span',{class:'badge',hidden:true});
+    const li=h('li',{class:'sess'},body,badge);
+    list.append(li);
+    return {s,li,badge};
+  });
+  if(!rows.length)list.append(h('li',{class:'empty'},'ยังไม่มีตารางเรียน จะแจ้งให้ทราบเร็ว ๆ นี้'));
+  $('scount').textContent=rows.length?' ('+rows.length+' คาบ)':'';
+  if(!rows.length)list.closest('details').open=true;
+  const utc=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const calUrl=(s,meet)=>{
+    const p=new URLSearchParams({action:'TEMPLATE',text:s.title,dates:utc(s.st)+'/'+utc(s.en),ctz:TZ});
+    if(meet)p.set('details','เข้าห้องเรียน Google Meet: '+meet);
+    return 'https://calendar.google.com/calendar/render?'+p.toString();
+  };
+  const cd=ms=>{
+    const m=Math.floor(ms/6e4);
+    if(m<1)return 'เริ่มในอีกไม่ถึง 1 นาที';
+    const d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60,p=[];
+    if(d)p.push(d+' วัน');
+    if(d||hh)p.push(hh+' ชั่วโมง');
+    p.push(mm+' นาที');
+    return 'เริ่มในอีก '+p.join(' ');
+  };
+  const nextEl=$('next');let key='x',cdEl=null;
+  tick=()=>{
+    const now=Date.now();
+    rows.forEach(({s,li,badge})=>{
+      const past=!!s.st&&now>=s.en.getTime(),live=!!s.st&&!past&&now>=s.st.getTime();
+      li.classList.toggle('past',past);
+      badge.hidden=!(past||live);
+      badge.className='badge'+(live?' live':'');
+      badge.textContent=live?'กำลังเรียนอยู่':'จบแล้ว';
+    });
+    const n=sess.find(s=>s.st&&now<s.en.getTime());
+    const live=!!n&&now>=n.st.getTime();
+    const k=n?n.i+(live?'L':'U'):'';
+    if(k!==key){
+      key=k;nextEl.replaceChildren();cdEl=null;
+      if(n){
+        const meet=n.meet||cfg.meetUrl;
+        cdEl=h('p',{class:'count'});
+        const act=h('div',{class:'vact'},
+          meet?h('a',Object.assign({class:'btn b1'},ext(meet)),'เข้าห้อง Meet'):h('span',{class:'soon'},'ลิงก์ Meet เร็ว ๆ นี้'),
+          h('a',Object.assign({class:'btn b2'},ext(calUrl(n,meet))),'เพิ่มในปฏิทิน'));
+        nextEl.append(h('div',{class:'nextbox'},
+          h('h3',null,live?'กำลังเรียนอยู่':'คาบเรียนถัดไป'),
+          h('p',{class:'nbt'},n.title),
+          h('p',{class:'nbw'},when(n)),
+          cdEl,act));
+      }
+    }
+    if(n&&cdEl)cdEl.textContent=live?'เข้าห้องเรียนได้เลย เรียนถึง '+tStr(n.en)+'\u00a0น.':cd(n.st.getTime()-now);
+  };
+  tick();
+  setInterval(tick,30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+}
+
+/* ---------- สไลด์ ---------- */
+function renderSlides(){
+  const box=$('sbox');box.replaceChildren();
+  const decks=cfg.decks.map((d,i)=>({title:S(d.title)||'ชุดที่ '+(i+1),info:embedInfo(d.url)})).filter(d=>d.info); // ชุดที่ยังไม่มีลิงก์จะไม่แสดง
+  if(!decks.length){
+    box.append(h('div',{class:'empty'},'ยังไม่มีสไลด์ จะเพิ่มก่อนวันเรียน'));
+    if(cfg.materialsUrl)box.append(h('div',{class:'vact'},h('a',Object.assign({class:'btn b1'},ext(cfg.materialsUrl)),'เปิดเอกสารประกอบการเรียน')));
+    return;
+  }
+  const multi=decks.length>1;
+  const frame=h('div',{class:'sframe'});
+  const openA=h('a',{class:'btn b3',target:'_blank',rel:'noopener'},'เปิดในแท็บใหม่');
+  const panel=h('div',{class:'spanel',role:multi?'tabpanel':'group',id:'slidepanel'},frame,
+    h('div',{class:'vact'},openA),
+    h('p',{class:'note'},'ถ้าสไลด์ไม่แสดง ให้คลิก “เปิดในแท็บใหม่”'));
+  let cur=0,near=!('IntersectionObserver' in window);
+  const draw=()=>{
+    const d=decks[cur];
+    openA.hidden=!d.info;
+    if(d.info)openA.href=d.info.open;
+    if(!multi)panel.setAttribute('aria-label',d.title);
+    frame.replaceChildren();
+    if(!d.info){frame.append(h('div',{class:'sempty'},'เร็ว ๆ นี้'));return}
+    if(d.info.kind==='link'){frame.append(h('div',{class:'sempty'},'สไลด์นี้ฝังในหน้านี้ไม่ได้ กดปุ่ม “เปิดในแท็บใหม่”'));return}
+    if(!near){frame.append(h('div',{class:'sempty'},'กำลังโหลดสไลด์...'));return}
+    frame.append(h('iframe',{src:d.info.embed,title:'สไลด์: '+d.title,loading:'lazy',allow:'fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin'}));
+  };
+  if(multi){
+    const tabs=decks.map((d,i)=>h('button',{class:'tab',role:'tab',type:'button',id:'st-'+i,'aria-controls':'slidepanel','aria-selected':'false',tabindex:'-1',title:d.title},d.title));
+    box.append(h('div',{class:'tabs',role:'tablist','aria-label':'เลือกชุดสไลด์'},...tabs));
+    box.append(panel);
+    const ts=tabset(tabs,t=>{cur=tabs.indexOf(t);panel.setAttribute('aria-labelledby',t.id);draw()});
+    ts.select(tabs[Math.max(0,decks.findIndex(d=>d.info))],false,false);
+  }else{box.append(panel);draw()}
+  if(!near){
+    const io=new IntersectionObserver(es=>{
+      if(es.some(e=>e.isIntersecting)){near=true;io.disconnect();draw()}
+    },{rootMargin:'300px 0px'});
+    io.observe(frame);
+  }
+}
+
+/* ---------- พื้นหลัง Meet ---------- */
+function renderBg(){
+  const list=cfg.backgrounds,car=$('bgcar'),img=$('bgimg'),thumbs=$('bgthumbs'),dl=$('bgdl'),count=$('bgcount');
+  if(cfg.backgroundFolderUrl)$('bgfolder').append(h('a',Object.assign({class:'btn b2'},ext(cfg.backgroundFolderUrl)),'เปิดโฟลเดอร์ภาพพื้นหลัง'));
+  if(!list.length){car.replaceChildren(h('div',{class:'sempty'},'เร็ว ๆ นี้'));dl.remove();return}
+  let i=0;
+  const name=k=>'แบบที่ '+(k+1);
+  const btns=list.map((b,k)=>{
+    const t=h('button',{type:'button','aria-label':name(k)},h('img',{src:b.src,alt:'',loading:'lazy',width:'1706',height:'960'}));
+    t.addEventListener('click',()=>show(k));thumbs.append(t);return t;
+  });
+  function show(k){
+    i=(k+list.length)%list.length;const b=list[i];
+    img.src=b.src;img.alt='พื้นหลัง Meet '+name(i);
+    dl.href=b.src;dl.setAttribute('download','พื้นหลัง-Meet-แบบที่-'+(i+1)+'.'+((b.src.split('?')[0].split('.').pop()||'jpg')));
+    count.textContent='แบบที่ '+(i+1)+' จาก '+list.length;
+    btns.forEach((t,j)=>t.setAttribute('aria-current',j===i?'true':'false'));
+  }
+  $('bgprev').addEventListener('click',()=>show(i-1));
+  $('bgnext').addEventListener('click',()=>show(i+1));
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){show(i+(e.key==='ArrowRight'?1:-1));e.preventDefault()}});
+  let x0=null;
+  img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)show(i+(dx<0?1:-1))});
+  if(list.length<2){$('bgprev').hidden=true;$('bgnext').hidden=true;thumbs.hidden=true}
+  show(0);
+}
+
+/* ---------- เอกสาร ---------- */
+function renderDocs(){
+  const g=$('rgrid');g.replaceChildren();
+  const docs=cfg.documents.map(d=>({type:S(d.type).slice(0,4),title:S(d.title),note:S(d.note),url:safeUrl(/^[a-z]+Url$/.test(S(d.url))?cfg[d.url]:d.url)})).filter(d=>d.title);
+  if(!docs.length){g.append(h('div',{class:'empty'},'ยังไม่มีเอกสาร จะเพิ่มเร็ว ๆ นี้'));return}
+  docs.forEach(d=>{
+    const txt=h('div',null,h('b',null,d.title));
+    if(d.note)txt.append(h('span',{class:'nt'},d.note));
+    const kids=[h('i',{'aria-hidden':'true'},d.type||'DOC'),txt];
+    if(d.url)g.append(h('a',Object.assign({class:'r'},ext(d.url)),...kids));
+    else{txt.append(soon());g.append(h('div',{class:'r off'},...kids))}
+  });
+}
+
+/* ---------- ติดต่อ ---------- */
+function renderContact(){
+  const m=cfg.contactEmail;
+  $('contact').replaceChildren(m?h('a',{href:'mailto:'+m},m):soon());
+  const f=$('faqend');
+  f.replaceChildren('ยังติดปัญหา? ');
+  f.append(m?h('a',{class:'mini',href:'mailto:'+m},'อีเมลถึงทีมงาน'):h('span',null,'อีเมลถึงทีมงาน ',soon()));
+}
+
+/* ---------- แถบแจ้งเตือน ---------- */
+function notices(){
+  if(missing||failed){
+    const d=h('div',{class:'cfgwarn',role:'alert'},h('div',{class:'wrap'},h('span',null,'ข้อมูลของหน้านี้โหลดไม่สมบูรณ์ บางส่วนจึงแสดงเป็น “เร็ว ๆ นี้” กรุณาแจ้งทีมงาน')));
+    document.body.prepend(d);
+  }
+  if(/\bLine\//i.test(navigator.userAgent)){
+    const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');
+    const x=h('button',{class:'x',type:'button','aria-label':'ปิดข้อความนี้'},'ปิด');
+    const bar=h('div',{class:'linebar'},h('div',{class:'wrap'},
+      h('span',null,'คุณเปิดหน้านี้ใน LINE การลงชื่อเข้าใช้ Google อาจใช้ไม่ได้ กรุณาเปิดในเบราว์เซอร์ปกติ'),
+      h('a',{class:'btn',href:u.href},'เปิดในเบราว์เซอร์'),x));
+    x.addEventListener('click',()=>bar.remove());
+    document.body.prepend(bar);
+  }
+}
+
+[renderLinks,renderVideos,renderSchedule,renderSlides,renderBg,renderDocs,renderContact].forEach(run);
+notices();
+
+/* ---------- ไปยัง #hash หลังเนื้อหาถูกสร้างแล้ว ---------- */
+window.addEventListener('hashchange',()=>route(false));
+route(true);
+let moved=false;
+['wheel','touchstart','mousedown','keydown'].forEach(ev=>addEventListener(ev,()=>{moved=true},{once:true,passive:true}));
+const again=()=>{if(!moved)route(true)};
+addEventListener('load',again);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
+})();
+</script>
+</body>
+</html>
